@@ -1,6 +1,6 @@
 # GW 15 brief — 101020 (2792350)
 
-Generated 2026-12-11T02:19:32.154Z by `npm run brief`. Deadline **12 Dec 2026, 20:30 Bangkok** (2026-12-12T13:30:00Z).
+Generated 2026-12-11T02:24:51.599Z by `npm run brief`. Deadline **12 Dec 2026, 20:30 Bangkok** (2026-12-12T13:30:00Z).
 
 Source: forecast-engine via https://fantasy-tau-drab.vercel.app/api/brief (quality flags: none).
 

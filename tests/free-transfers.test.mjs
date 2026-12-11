@@ -4,16 +4,16 @@ import { freeTransfersFor } from '../lib/free-transfers.ts';
 
 const row = (event, event_transfers = 0, event_transfers_cost = 0) => ({ event, event_transfers, event_transfers_cost });
 
-// The real team 2792350 on 2026-10-07: GW2 one transfer, GW3 Wildcard,
-// GW4 none, GW5 two free → 2 for GW6.
-test('the tracked team: 1 → 0+1 → wildcard keeps 1, +1 → 3 → 3−2+1 = 2', () => {
+// The real team 2792350: GW2 one transfer, GW3 Wildcard, GW4 none, GW5 two
+// free → 1 for GW6 (the Wildcard week adds none).
+test('the tracked team: 1 → 0+1 → wildcard keeps 1 → +1 = 2 → 2−2+1 = 1', () => {
   assert.equal(
     freeTransfersFor({
       history: [row(1), row(2, 1), row(3, 0), row(4, 0), row(5, 2)],
       chips: [{ name: 'wildcard', event: 3 }],
       nextGameweek: 6,
     }),
-    2
+    1
   );
 });
 
@@ -31,9 +31,16 @@ test('a hit spends nothing beyond the free ones', () => {
   assert.equal(freeTransfersFor({ history: [row(1), row(2, 2, 4)], chips: [], nextGameweek: 3 }), 1);
 });
 
-test('a Free Hit week keeps the bank and still adds one', () => {
+test('a Free Hit week keeps the bank and adds none', () => {
   const history = [row(1), row(2), row(3, 9)];
-  assert.equal(freeTransfersFor({ history, chips: [{ name: 'freehit', event: 3 }], nextGameweek: 4 }), 3);
+  assert.equal(freeTransfersFor({ history, chips: [{ name: 'freehit', event: 3 }], nextGameweek: 4 }), 2);
+});
+
+// Checked against the FPL app on 2026-12-11: 1 free transfer for GW 15.
+test('the tracked team for GW 15 is 1, as the FPL app shows', () => {
+  const t = [0, 1, 0, 0, 2, 1, 0, 2, 0, 0, 3, 1, 1, 1];
+  const history = t.map((n, i) => row(i + 1, n));
+  assert.equal(freeTransfersFor({ history, chips: [{ name: 'wildcard', event: 3 }], nextGameweek: 15 }), 1);
 });
 
 test('transfers already made for the next deadline come off', () => {

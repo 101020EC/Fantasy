@@ -43,8 +43,9 @@ game, × fixture factor (FDR 2/3/4/5 → 1.18/1.00/0.85/0.72, home +5%), × minu
 of playing. Heuristic, **not** the backtested forecast-engine — the brief script must replace it.
 
 No double or blank gameweeks in GW 15–19 (checked fixtures), so the chips are played for
-fixtures and form only. **2** free transfers for GW 15 (counted by `freeTransfersFor`; a
-first hand count said 1 and was wrong).
+fixtures and form only. **1** free transfer for GW 15 — confirmed in the FPL app by the user.
+`freeTransfersFor` had said 2: it added one in the Wildcard week; fixed 2026-12-11 (a chip
+week neither spends nor adds).
 
 ### Draft plan GW 15–19 (5-GW projection in brackets)
 
@@ -106,3 +107,11 @@ Status 2026-12-11: B1–B4 written; tsc, 51 tests (5 new in `tests/brief.test.mj
 showed it; deleting the row and adding it again fixed it). `npm run brief` → "Source:
 forecast-engine", quality flags none. The engine differs from the rough model a lot (Wirtz
 25.9 vs 35.7 over 5 GWs; Egan 3.0); GW 15 plan revised on its numbers (`docs/gw/gw15-plan.md`).
+
+**Free-transfer fix 2026-12-11.** The user's FPL app shows 1 FT for GW 15; `freeTransfersFor`
+said 2. Cause: it added +1 in a Wildcard/Free Hit week. Now a chip week keeps the bank and adds
+nothing; tests updated (the F10 "2 for GW 6" was the same error — it was 1). GW 15 plan cut to
+one move (N.Jackson → McBurnie); Egan → Mukiele moves to GW 16, Rogers → Gibbs-White to GW 17.
+Also noted: the optimiser ranks swaps by 5-GW xPts including bench players, so a bench-for-bench
+swap can top the list (Egan → Mukiele +17.7) while gaining little in the XI — `/fpl-gw` must
+judge XI gain, not the raw number.
