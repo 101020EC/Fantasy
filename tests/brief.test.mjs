@@ -70,3 +70,13 @@ test('elite ownership is a share of captured managers; no capture means null, no
   assert.equal(b.squad[0].eliteOwn, 0);
   assert.equal(shapeBrief({ ...base, elite: null }).squad[0].eliteOwn, null);
 });
+
+test('brief token: a pasted newline, quotes or KEY= prefix on the server side still match', async () => {
+  const { cleanToken, tokenTag } = await import('../lib/brief.ts');
+  assert.equal(briefAuthorised(`Bearer ${TOKEN}`, `${TOKEN}\n`), true);
+  assert.equal(briefAuthorised(`Bearer ${TOKEN}`, ` "${TOKEN}" `), true);
+  assert.equal(briefAuthorised(`Bearer ${TOKEN}`, `BRIEF_TOKEN=${TOKEN}`), true);
+  assert.equal(cleanToken(`${TOKEN}\r\n`), TOKEN);
+  const { createHash } = await import('node:crypto');
+  assert.equal(await tokenTag(TOKEN), createHash('sha256').update(TOKEN).digest('hex').slice(0, 6));
+});

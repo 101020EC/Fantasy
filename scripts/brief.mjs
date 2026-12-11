@@ -12,6 +12,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { freeTransfersFor } from '../lib/free-transfers.ts';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -115,6 +116,11 @@ async function main() {
       teamId = brief.teamId;
     } catch (err) {
       engineError = err.message;
+      if (/^401 /.test(err.message)) {
+        const local = e.BRIEF_TOKEN.trim();
+        const tag = createHash('sha256').update(local).digest('hex').slice(0, 6);
+        engineError += ` — local token: length ${local.length}, tag ${tag}. The server values above must match; if not, re-paste BRIEF_TOKEN in Vercel and redeploy.`;
+      }
     }
   } else {
     engineError = 'BRIEF_TOKEN is not set in .env.local';

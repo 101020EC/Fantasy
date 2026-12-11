@@ -4,7 +4,7 @@ import { ANALYST_ENABLED, ANALYST_DISABLED_MESSAGE } from '@/lib/analyst';
 import { AdviceError, buildTransferAdvice } from '@/lib/transfer-advice';
 import { readEliteDerived } from '@/lib/analyst-store';
 import { getTelegramConfig } from '@/lib/telegram';
-import { briefAuthorised, shapeBrief } from '@/lib/brief';
+import { briefAuthorised, cleanToken, shapeBrief, tokenTag } from '@/lib/brief';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -18,10 +18,16 @@ export const maxDuration = 60;
  * writes). middleware.ts lets /api/brief through to this check.
  */
 export async function GET(req: NextRequest) {
+  const configured = cleanToken(process.env.BRIEF_TOKEN);
+  if (!configured) {
+    return NextResponse.json({ error: 'BRIEF_TOKEN is not configured' }, { status: 503 });
+  }
   if (!briefAuthorised(req.headers.get('authorization'), process.env.BRIEF_TOKEN)) {
+    // Length and a 6-hex SHA-256 tag only: enough to tell which side is wrong,
+    // nothing that helps guess a 48-hex token.
     return NextResponse.json(
-      { error: process.env.BRIEF_TOKEN ? 'Unauthorized' : 'BRIEF_TOKEN is not configured' },
-      { status: process.env.BRIEF_TOKEN ? 401 : 503 }
+      { error: 'Unauthorized', server: { length: configured.length, tag: await tokenTag(configured) } },
+      { status: 401 }
     );
   }
   if (!ANALYST_ENABLED) {

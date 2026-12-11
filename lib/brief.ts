@@ -11,10 +11,28 @@ export const BRIEF_CANDIDATES_PER_POSITION = 10;
 const POS = ['', 'GK', 'DEF', 'MID', 'FWD'];
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
+/**
+ * The configured token, with the stray whitespace a dashboard paste tends to add
+ * (a trailing newline made production refuse the right token on 2026-12-11).
+ */
+export function cleanToken(token: string | undefined): string {
+  return (token ?? '').trim().replace(/^BRIEF_TOKEN=/, '').replace(/^["']|["']$/g, '');
+}
+
+/**
+ * A short, non-reversible tag of a token, so the script and the server can be
+ * compared in a 401 without either side printing the token itself.
+ */
+export async function tokenTag(token: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
+  return Array.from(new Uint8Array(digest).slice(0, 3), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 /** Bearer check for /api/brief. No configured token → always refused. */
-export function briefAuthorised(header: string | null, token: string | undefined): boolean {
+export function briefAuthorised(header: string | null, rawToken: string | undefined): boolean {
+  const token = cleanToken(rawToken);
   if (!token || token.length < 16 || !header) return false;
-  const given = header.startsWith('Bearer ') ? header.slice(7) : '';
+  const given = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
   if (given.length !== token.length) return false;
   let diff = 0;
   for (let i = 0; i < token.length; i++) diff |= given.charCodeAt(i) ^ token.charCodeAt(i);
