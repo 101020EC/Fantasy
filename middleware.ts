@@ -8,8 +8,8 @@ import { GW_OFFSET_COOKIE } from '@/lib/gw-preference';
  * mounted — and localStorage could be edited to walk past it.
  */
 // /login must be reachable without a session, or the redirect below loops.
-// /api/cron carries its own CRON_SECRET check instead.
-const PUBLIC_PATHS = ['/login', '/api/auth/login', '/api/auth/session', '/api/cron'];
+// /api/cron carries its own CRON_SECRET check instead; /api/brief its own BRIEF_TOKEN.
+const PUBLIC_PATHS = ['/login', '/api/auth/login', '/api/auth/session', '/api/cron', '/api/brief'];
 
 /**
  * Puts the gameweek in the path so the team page can be cached.

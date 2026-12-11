@@ -359,6 +359,8 @@ export async function buildSummary(
   }
 
   // The tilde is escaped: MarkdownV2 reads a bare `~` as strikethrough.
+  // docs/plan-ai-strategy-2026-12.md D5: the weekly Claude Code plan starts from this nudge.
+  text += `🤖 _Run /fpl\\-gw in Claude Code for this week's plan\\._\n`;
   text += `⏰ _Prices update daily \\~06:00 Bangkok \\(23:00 UTC\\)_`;
 
   return {
