@@ -119,7 +119,12 @@ async function main() {
   } else {
     engineError = 'BRIEF_TOKEN is not set in .env.local';
   }
-  if (!teamId) throw new Error('No team id: pass --team <id> or set FPL_TEAM_ID in .env.local');
+  if (!teamId) {
+    throw new Error(
+      `No team id: pass --team <id> or set FPL_TEAM_ID in .env.local` +
+        (engineError ? `\n(the engine was not used either: ${engineError})` : '')
+    );
+  }
 
   const [history, entry] = await Promise.all([
     get(`${FPL}/entry/${teamId}/history/`),

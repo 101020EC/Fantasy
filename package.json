@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "test": "node --test \"tests/*.test.mjs\"",
-    "brief": "node scripts/brief.mjs"
+    "brief": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/brief.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

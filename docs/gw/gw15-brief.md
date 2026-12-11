@@ -1,6 +1,6 @@
 # GW 15 brief — 101020 (2792350)
 
-Generated 2026-12-11T01:57:24.046Z by `npm run brief`. Deadline **12 Dec 2026, 20:30 Bangkok** (2026-12-12T13:30:00Z).
+Generated 2026-12-11T02:04:19.675Z by `npm run brief`. Deadline **12 Dec 2026, 20:30 Bangkok** (2026-12-12T13:30:00Z).
 
 > ⚠️ **ROUGH PROJECTION — not the forecast-engine.** 401 https://fantasy-tau-drab.vercel.app/api/brief {"error":"Unauthorized"}. Numbers are ½ form + ½ PPG × fixture factor; treat as a hint only.
 
