@@ -1,17 +1,28 @@
 # GW 15 plan — deadline 2026-12-12 13:30Z (20:30 Bangkok)
 
-Made by hand from the rough public-data projection (now the ROUGH fallback in `scripts/brief.mjs`), see
-`docs/plan-ai-strategy-2026-12.md` D2–D3. Start: 807 pts, rank 1,731,255, gap to 100k ≈ 88.
+Start: 807 pts, rank 1,731,255, gap to rank 100k = 88. Brief: `docs/gw/gw15-brief.md`
+(forecast-engine, quality flags none). Rules: `docs/plan-ai-strategy-2026-12.md` D3.
 
-- **2 free transfers** (counted by `freeTransfersFor` from the history — the earlier "1" was a hand
-  miscount). Both now, no hit:
-  - **N.Jackson → McBurnie** (HUL £5.6). Projected 5-GW gain ≈ +16.
-  - **Rogers → Barnes** (NEW £6.4), moved forward from GW 16; starts over Szoboszlai this week
-    (Barnes 7.7 vs Szoboszlai 4.1 for GW 15).
-- Captain **Wirtz** (LEE home, 34% owned), vice **Haaland**.
-- Chips: none. Planned: TC GW 16 (Haaland v HUL home), FH GW 18, BB GW 19 — all expire after GW 19.
-- Next: GW 16 has 1 FT → start fixing the bench for BB GW 19 (Egan / Calafiori).
+Revised 2026-12-11 on the engine numbers; the first draft (rough model) had Rogers → Barnes,
+which the engine rates +4.9 vs +17.7 for Egan → Mukiele.
 
-Projected for the week (rough): Wirtz 6.9 ×2, Calvert-Lewin 5.2, Haaland 5.8, McBurnie 6.6.
+## Moves — 2 free transfers, no hit
+1. **N.Jackson → McBurnie** (HUL £5.6): 17.5 → 23.4 over GW 15–19 (+5.9); 6.3 xPts in GW 15 is the
+   best in the squad; 3% owned (differential).
+2. **Egan → Mukiele** (SUN £5.3): 3.0 → 20.7 (+17.7, the optimiser's top swap); starts over
+   Vuskovic this week (4.8 vs 3.9) and fixes the bench for Bench Boost; 1.5% owned.
+   Money: bank 1.7 + 1.5 (Jackson) − 1.4 = £1.8m left.
+
+## Team
+- Captain **Wirtz** (6.2, ceiling 9.9, 34% owned); vice **Haaland**.
+- XI (4-3-3): Raya; Mukiele, Van Hecke, De Cuyper, Vuskovic; Wirtz, Szoboszlai, Groß;
+  McBurnie, Haaland, Calvert-Lewin.
+- Bench order: Kinsky; Calafiori, Tavernier, Rogers.
+- Chip: none.
+
+## Next weeks (engine, may change with news)
+- GW 16 (1 FT): Rogers → **Gibbs-White** (NFO £8.0, +6.8, needs £0.2). **Triple Captain Haaland**
+  (MCI v HUL home, 6.4 — highest single projection in GW 15–19).
+- GW 18 **Free Hit**, GW 19 **Bench Boost** (Calafiori GW 19 5.0, Mukiele 4.4 → bench is ready).
 
 ## Review (fill after GW 15)

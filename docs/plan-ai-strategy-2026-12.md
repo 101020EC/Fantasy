@@ -79,7 +79,7 @@ brief, last week's `docs/gw/gw<N-1>-plan.md` and the actual result, writes a **r
 (transfers, captain, XI/bench order, chip) to `docs/gw/gw<N>-plan.md`. The user makes the moves in
 the FPL app; Claude never edits the team. No scheduled/unattended run.
 
-## Build order — built 2026-12-11, not yet deployed
+## Build order — LIVE 2026-12-11 (1187d52, 133fe53, cdbf001)
 
 1. B1 `/api/brief` + `BRIEF_TOKEN` (tests; read-only) → deploy; user sets the token.
 2. B2 `npm run brief` → `docs/gw/gw<N>-brief.md`; the hand script is retired; its model lives on as the ROUGH fallback.
@@ -101,3 +101,8 @@ Status 2026-12-11: B1–B4 written; tsc, 51 tests (5 new in `tests/brief.test.mj
 - B4: `🤖 Run /fpl-gw…` line at the end of the T−24h summary.
 - To go live: push main (= deploy), the user sets `BRIEF_TOKEN` in Vercel (Production) to the
   value already in `.env.local`, then `npm run brief` must print no "ROUGH".
+
+**Live check 2026-12-11.** `BRIEF_TOKEN` set in Vercel (a first paste was 97 chars — the 401 tag
+showed it; deleting the row and adding it again fixed it). `npm run brief` → "Source:
+forecast-engine", quality flags none. The engine differs from the rough model a lot (Wirtz
+25.9 vs 35.7 over 5 GWs; Egan 3.0); GW 15 plan revised on its numbers (`docs/gw/gw15-plan.md`).
