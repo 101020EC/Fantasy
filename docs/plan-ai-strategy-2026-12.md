@@ -115,3 +115,8 @@ one move (N.Jackson → McBurnie); Egan → Mukiele moves to GW 16, Rogers → G
 Also noted: the optimiser ranks swaps by 5-GW xPts including bench players, so a bench-for-bench
 swap can top the list (Egan → Mukiele +17.7) while gaining little in the XI — `/fpl-gw` must
 judge XI gain, not the raw number.
+
+**D6 · GW 15 order swapped (user, 2026-12-11).** Keep N.Jackson for Coventry away; GW 15 = Egan →
+Mukiele, GW 16 = sell Jackson. Lesson for `/fpl-gw`: when the order of two planned moves is
+worth ≤ ~1 pt, take the user's read of the fixture and look at underlying numbers (xGI/90,
+minutes) before arguing from the projection.
